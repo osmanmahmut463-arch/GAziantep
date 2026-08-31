@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>27 Gaziantep - Dijital Seyahat Rehberi</title>
+    <style>
+        :root {
+            /* 27 Gaziantep Özel Renk Paleti ve Temiz Mimari Tasarımı */
+            --primary-color: #15803d; /* Şehrin altını Antep fıstığını simgeleyen canlı fıstık yeşili */
+            --secondary-color: #b45309; /* Tarihi mozaik ve bakır işçiliğini yansıtan toprak/bakır tonu */
+            --accent-color: #991b1b; /* Beyran ve kebap kültürünün sıcaklığını simgeleyen kor kırmızısı */
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            
+            /* Dinamik Arka Plan Değişim Parametresi */
+            --dynamic-bg: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #dcfce7 0%, #ffedd5 100%);
+            padding: 40px 20px;
+            border-bottom: 3px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .header-container h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            font-weight: 900;
+        }
+
+        .header-meta {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-weight: 600;
+        }
+
+        /* Şehir İstatistik Paneli */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 1200px;
+            margin: 20px auto -10px auto;
+            padding: 0 20px;
+        }
+
+        .stat-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+        }
+
+        .stat-badge span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .stat-badge strong {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        /* Ana Konteyner ve Dinamik Geçiş Alanı */
+        .app-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            max-width: 1400px;
+            margin: 30px auto;
+            gap: 20px;
+            padding: 20px;
+            background: var(--dynamic-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: background 0.5s ease-in-out;
+        }
+
+        .sidebar-nav {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            z-index: 10;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+            font-weight: 600;
+            border-left: 4px solid transparent;
+            background-color: #f8fafc;
+        }
+
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            color: var(--accent-color);
+            background-color: #ffedd5;
+            border-left: 5px solid var(--accent-color);
+            transform: translateX(3px);
+        }
+
+        .content-area {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin: 25px 0 12px 0;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-main);
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .motivation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #f8fafc;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .card h4 {
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .list-items {
+            list-style-type: none;
+            margin-bottom: 15px;
+        }
+
+        .list-items li {
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f8fafc;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .list-items strong {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #dcfce7 0%, #ffedd5 100%);
+            border: 1px dashed var(--accent-color);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: #0f172a;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 40px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar-nav {
+                position: static;
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .sidebar-nav li {
+                flex: 1 1 calc(50% - 8px);
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1>27. GAZİANTEP</h1>
+            <div class="header-meta">
+                <span>Coğrafi Bölge: Güneydoğu Anadolu Bölgesi (Orta Fırat Bölümü)</span>
+                <span>|</span>
+                <span>Konum: Tarihi İpek Yolu, Mozaikler ve Sanayi Metropolü</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="stats-strip">
+        <div class="stat-badge">
+            <span>Nüfus (2026 Güncel)</span>
+            <strong>2.180.000+</strong>
+        </div>
+        <div class="stat-badge">
+            <span>Yüzölçümü</span>
+            <strong>6.803 km²</strong>
+        </div>
+        <div class="stat-badge">
+            <span>İlçe Sayısı</span>
+            <strong>9 İlçe</strong>
+        </div>
+        <div class="stat-badge">
+            <span>Yaratıcı Şehirler</span>
+            <strong>UNESCO Tescilli Gastronomi Alanındaki İlk Türk Şehri</strong>
+        </div>
+    </div>
+
+    <div class="app-container" id="dynamicContainer">
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#sembol" class="nav-link active" data-color="#f1f5f9" onclick="switchTab(event, 'sembol')">1. Nokta Atışı Sembolü</a></li>
+                <li><a href="#motivasyon" class="nav-link" data-color="#dcfce7" onclick="switchTab(event, 'motivasyon')">2. Seyahat Motivasyonları</a></li>
+                <li><a href="#tarih" class="nav-link" data-color="#ffedd5" onclick="switchTab(event, 'tarih')">3. Tarihi ve Arkeolojik Rotalar</a></li>
+                <li><a href="#doga" class="nav-link" data-color="#f0fdf4" onclick="switchTab(event, 'doga')">4. Doğa Harikaları</a></li>
+                <li><a href="#gastronomi" class="nav-link" data-color="#fff1f2" onclick="switchTab(event, 'gastronomi')">5. Gurme Rehberi</a></li>
+                <li><a href="#kültür" class="nav-link" data-color="#fafaf9" onclick="switchTab(event, 'kültür')">6. Kültürel Miras</a></li>
+                <li><a href="#etkinlik" class="nav-link" data-color="#fee2e2" onclick="switchTab(event, 'etkinlik')">7. Festival Zamanı</a></li>
+            </ul>
+        </nav>
+
+        <main class="content-area" id="contentAreaStart">
+            <section id="sembol" class="content-section active">
+                <h2>1. 🌟 En Meşhur Şeyi ve Nokta Atışı Sembolü</h2>
+                <div class="highlight-box">
+                    <p>Gaziantep'in dünya çapındaki en büyük arkeolojik ve görsel simgesi; Zeugma Antik Kenti'nden çıkarılan, hüzünlü ve gizemli bakışları nedeniyle "Doğu'nun Mona Lisa'sı" olarak kabul edilen <strong>Çingene Kızı Mozaiği</strong>'dir.</p>
+                    <p>Gastronomi alanında ise kentin evrensel tahtı, her bir katı zar inceliğinde açılan el emeği hamurların, tescilli Antep fıstığı ve özel sadeyağla buluşmasıyla yapılan AB tescilli <strong>Gaziantep Baklavası</strong>'dır.</p>
+                </div>
+            </section>
+
+            <section id="motivasyon" class="content-section">
+                <h2>2. 🎯 Niçin Gitmeliyiz & Seyahat Motivasyonları</h2>
+                <div class="motivation-grid">
+                    <div class="card">
+                        <h4>UNESCO Tescilli Lezzet Safarisi</h4>
+                        <p>Sabahın ilk ışıklarında içilen beyran çorbasından, gün ortası kebaplarına ve akşam üstü taze baklavalarına uzanan kesintisiz bir gurme seyahati yaşamak.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Dünyanın En Büyük Mozaik Kompleksi</h4>
+                        <p>Zeugma Mozaik Müzesi'nde, Roma Dönemi'nin estetik harikası olan ve aslına uygun ışıklandırma sistemleriyle sergilenen devasa taban mozaiklerini incelemek.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Tarihi Hanlar ve Çarşılar Ritmi</h4>
+                        <p>Zincirli Bedesten ve Bakırcılar Çarşısı'nda çekiç sesleri arasında yürümek, tarihi gümrük hanında fincanda pişen meşhur menengiç kahvesini tatmak.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tarih" class="content-section">
+                <h2>3. 🏛️ En Detaylı Tarihi ve Arkeolojik Rotalar</h2>
+                <h3>Antik Kentler, Kaleler ve Kültür Yolları</h3>
+                <ul class="list-items">
+                    <li><strong>Zeugma Mozaik Müzesi:</strong> Dünyanın en önemli mozaik müzelerinden biri olan, Çingene Kızı, Mars Heykeli ve fırat kenarından kurtarılan eşsiz villaların taban süslemelerini barındıran modern sergi sarayı.</li>
+                    <li><strong>Gaziantep Kalesi:</strong> Kent merkezinde, Alleben Deresi'nin güneyinde yükselen, Roma döneminde gözetleme kulesi olarak kurulan ve günümüzde kentin savunma destanını anlatan müzeye ev sahipliği yapan tescilli kale yapısı.</li>
+                    <li><strong>Rumkale (Yavuzeli):</strong> Fırat Nehri ile Merzimen Çayı'nın birleştiği noktada, dik kayalıklar üzerinde yükselen, Hristiyanlık tarihi için kutsal kabul edilen tescilli sarp antik kale yerleşimi.</li>
+                    <li><strong>Dülük Antik Kenti ve Mitras Tapınağı:</strong> Dünyanın bilinen en eski yerleşim yerlerinden biri olan, yer altındaki gizemli Mitras dinine ait tapınakları ve kaya mezarlarını barındıran arkeolojik sit alanı.</li>
+                    <li><strong>Karkamış Antik Kenti:</strong> Hitit İmparatorluğu'nun en önemli eyalet başkentlerinden biri olan, Suriye sınırında yer alan ve tarih sahnesindeki en eski yazılı anlaşmalara tanıklık etmiş köklü höyük sahası.</li>
+                </ul>
+            </section>
+
+            <section id="doga" class="content-section">
+                <h2>4. 🌿 Doğa Harikaları, Dağlar ve Göller</h2>
+                <h3>Fırat Vadisi Kanyonları ve Ekolojik Parklar</h3>
+                <ul class="list-items">
+                    <li><strong>Fırat Nehri ve Rumkale Havzası:</strong> Birecik Barajı'nın yapımıyla oluşan göl havzası üzerinde teknelerle gezi imkanı sunan, dik kanyon duvarları ve batık köyleriyle bilinen doğal su yolu koridoru.</li>
+                    <li><strong>Sof Dağı Yaylası:</strong> Şehrin yüksek rakımlı temiz hava deposu olan, endemik bitki çeşitliliği barındıran ve hafta sonu doğaseverlerin kamp yaptığı korunaklı yayla ekosistemi.</li>
+                    <li><strong>Köklüce Kanyonu (Araban):</strong> Kaya tırmanışı sporcularının Güneydoğu'daki en önemli merkezi olan, dik kaya blokları ve doğa yürüyüşü parkurları barındıran jeolojik vadi.</li>
+                </ul>
+            </section>
+
+            <section id="gastronomi" class="content-section">
+                <h2>5. 🍽️ Gurme Rehberi: Ne Yenir, Nerede Yenir?</h2>
+                <h3>UNESCO Tescilli Kazan Yemekleri, Özgün Sakatatlar ve Tatlılar</h3>
+                <ul class="list-items">
+                    <li><strong>Tescilli Antep Baklavası:</strong> Sert buğday unuyla açılan 40 kat yufkanın arasına, sadece ağustos ayında toplanan "boz fıstık" ve koyun sütünden elde edilen sadeyağ konularak meşe odunu ateşinde pişirilmesiyle yapılan AB tescilli imza tatlı.</li>
+                    <li><strong>Beyran Çorbası:</strong> Lif lif ayrılmış kuzu eti, pirinç, iç yağı, sarımsak ve bol acı pul biberin yüksek ateşli bakır sahanlarda saniyeler içinde kaynatılmasıyla hazırlanan tescilli kahvaltı ritüeli lezzeti.</li>
+                    <li><strong>Ali Nazik ve Küşleme:</strong> Közlenmiş patlıcanlı süzme yoğurt yatağı üzerinde sunulan tereyağlı kuzu eti (Ali Nazik) ile kuzunun omurgasından çıkan en yumuşak tescilli et çeşidi olan imza kebaplar.</li>
+                    <li><strong>Katmer:</strong> İncecik baklava hamuru içerisine taze süt kaymağı, şeker ve bol çekilmiş Antep fıstığı konularak fırınlanan, genellikle sabahları tüketilen yoğun tescilli lezzet.</li>
+                </ul>
+            </section>
+
+            <section id="kültür" class="content-section">
+                <h2>6. 🛍️ Kültürel Miras ve Ne Alınır?</h2>
+                <h3>Kutnu Kumaşı, Sedef Kakma ve Yemenicilik</h3>
+                <ul class="list-items">
+                    <li><strong>Antep Kutnu Kumaşı:</strong> Çözgüsü ipek, atkısı pamuk ipliğinden oluşan, Osmanlı saraylarında padişah kaftanlarında kullanılmış, günümüzde modaya entegre edilen coğrafi işaretli parlak çizgili kumaş dokuması.</li>
+                    <li><strong>Sedef Kakma Sanatı:</strong> Ceviz veya gürgen ağacından yapılan eşyaların üzerine açılan yuvalara, deniz kabuğundan elde edilen sedeflerin titizlikle yerleştirilmesiyle yapılan köklü el işçiliği ürünleri.</li>
+                    <li><strong>Gaziantep Yemenisi:</strong> Tabanı manda veya sığır, yüzü ise keçi derisinden yapılan, tamamen doğal malzemelerle dikilen, ayağı serin tutan geleneksel tescilli deri ayakkabı sanatı.</li>
+                </ul>
+            </section>
+
+            <section id="etkinlik" class="content-section">
+                <h2>7. 📅 En Önemli Festival ve Etkinlik Zamanları</h2>
+                <div class="highlight-box">
+                    <h3>Uluslararası GastroAntep Kültür ve Gastronomi Festivali (Eylül)</h3>
+                    <p>Her yıl **Eylül ayı içerisinde** kent genelinde, parklarda ve tarihi hanlarda büyük bir coşkuyla gerçekleştirilir. Gaziantep Büyükşehir Belediyesi koordinasyonunda düzenlenen festival kapsamında; dünyaca ünlü Michelin yıldızlı şefler kente gelir, Antep mutfağı malzemeleriyle workshoplar düzenler, paneller ve gastronomi yarışmaları gerçekleştirilir. Hasat zamanı etkinlikleri (fıstık ve bağ bozumu) ile birleştirilen organizasyon, kenti küresel lezzet haritalarının zirvesinde tutan en dinamik takvim parametresidir.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Türkiye Dijital Seyahat Rehberi - Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        function switchTab(event, sectionId) {
+            event.preventDefault();
+            
+            // Tüm içerik alanlarını gizle
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Tüm menü linklerinden active sınıfını temizle
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => link.classList.remove('active'));
+            
+            // İlgili içeriği ve menü linkini aktif yap
+            document.getElementById(sectionId).classList.add('active');
+            const currentLink = event.currentTarget;
+            currentLink.classList.add('active');
+
+            // Arka plan rengini tıklanan sekmenin data-color özniteliğinden alarak CSS Değişkenine aktar
+            const newColor = currentLink.getAttribute('data-color');
+            document.getElementById('dynamicContainer').style.setProperty('--dynamic-bg', newColor);
+
+            // Ekranı doğrudan içerik alanının başladığı tepe noktasına odakla
+            document.getElementById('contentAreaStart').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
